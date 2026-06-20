@@ -1,4 +1,3 @@
-// Page load aagumbothu Local Storage-la irukka data-va eduthu set panna
 document.addEventListener("DOMContentLoaded", () => {
     let savedName = localStorage.getItem("profileName");
     let savedImgUrl = localStorage.getItem("profileImg");
@@ -14,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("p2").innerHTML = savedDesc;
     }
 
-    // Theme Load
     let savedTheme = localStorage.getItem("profileTheme");
     if (savedTheme === "dark") {
         document.body.setAttribute("data-bs-theme", "dark");
@@ -64,7 +62,6 @@ function generateProfile() {
     }
 }
 
-// PDF Download Functionality
 function downloadPDF() {
     const element = document.getElementById("profileCard");
     const name = document.getElementById("p1").innerText || "profile";
@@ -82,11 +79,9 @@ function downloadPDF() {
         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
 
-    // html2pdf use panni save pandrom
     html2pdf().set(opt).from(element).save();
 }
 
-// Bootstrap Core Scheme Switch Logic
 let darkModeBtn = document.getElementById("darkModeBtn");
 let lightModeBtn = document.getElementById("lightModeBtn");
 
@@ -108,7 +103,6 @@ lightModeBtn.addEventListener("click", function() {
     localStorage.setItem("profileTheme", "light");
 });
 
-// Clear Form Triggers 
 let clearBtn = document.getElementById("clear");
 clearBtn.addEventListener("click", function() {
     document.getElementById("i1").value = "";
